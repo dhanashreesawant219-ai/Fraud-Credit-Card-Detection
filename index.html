@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Credit Card Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>💳 Fraud Credit Card Detection</h1>
+        <p>Enter the transaction details below to predict whether the transaction is Legitimate or Fraudulent.</p>
+
+        <form action="/predict" method="POST">
+
+            <input type="number" step="any" name="Time" placeholder="Time" required>
+
+            <input type="number" step="any" name="V14" placeholder="V14" required>
+            <input type="number" step="any" name="V17" placeholder="V17" required>
+            <input type="number" step="any" name="V12" placeholder="V12" required>
+            <input type="number" step="any" name="V10" placeholder="V10" required>
+            <input type="number" step="any" name="V16" placeholder="V16" required>
+
+            <input type="number" step="any" name="Amount" placeholder="Amount" required>
+
+            <button type="submit">Predict Transaction</button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            <p>Developed using Flask & Decision Tree</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
